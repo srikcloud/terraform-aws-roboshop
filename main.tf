@@ -1,5 +1,5 @@
 resource "aws_lb_target_group" "main" {
-  name     = "${var.project}-${var.environment}-${var.component}" #roboshop-dev-catalogue
+  name     = "${var.project}-${var.environment}-${var.component}" #roboshop-dev-${var.component}
   port     = local.tg_port
   protocol = "HTTP"
   vpc_id   = local.vpc_id
@@ -9,7 +9,7 @@ resource "aws_lb_target_group" "main" {
     interval = 5
     matcher = "200-299"
     path = local.health_check_path
-    port = 8080
+    port = local.tg_port
     timeout = 2
     unhealthy_threshold = 3
   }
@@ -24,7 +24,7 @@ resource "aws_instance" "main" {
   tags = merge(
     local.common_tags,
     {
-         Name = "${var.project}-${var.environment}-${var.component}"
+        Name = "${var.project}-${var.environment}-${var.component}"
     }
   )
 }
